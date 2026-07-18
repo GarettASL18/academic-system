@@ -2,6 +2,7 @@ import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
   Users,
+  UserCheck,
   ClipboardList,
   FileText,
   Settings,
@@ -19,6 +20,11 @@ const menuItems = [
     title: "Estudiantes",
     path: "/dashboard/students",
     icon: Users,
+  },
+  {
+    title: "Matriculas",
+    path: "/dashboard/enrollments",
+    icon: UserCheck,
   },
   {
     title: "Calificaciones",

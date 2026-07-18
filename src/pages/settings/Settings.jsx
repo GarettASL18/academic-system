@@ -66,7 +66,7 @@ const cards = [
         description: "Parciales, semestres y reglas.",
         icon: ClipboardList,
         color: "text-indigo-600",
-        route: "/dashboard/settings/evaluation-system",
+        route: "/dashboard/settings/evaluation-systems",
     },
 
 ];

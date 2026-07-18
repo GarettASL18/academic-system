@@ -22,6 +22,10 @@ export default function SettingCard({
 
     onView,
 
+    onExtraAction,
+
+    extraActionLabel = "",
+
     hideDelete = false
 
 }) {
@@ -132,21 +136,21 @@ export default function SettingCard({
 
             }
 
-            <div className="mt-6 flex justify-end gap-2">
+            <div className="mt-6 flex items-center justify-between">
 
                 {
 
-                    onView && (
+                    onExtraAction && (
 
                         <button
 
-                            onClick={onView}
+                            onClick={onExtraAction}
 
-                            className="rounded-lg p-2 text-blue-600 transition hover:bg-blue-100"
+                            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
 
                         >
 
-                            <Eye size={18} />
+                            {extraActionLabel}
 
                         </button>
 
@@ -154,45 +158,69 @@ export default function SettingCard({
 
                 }
 
-                {
+                <div className="flex gap-2">
 
-                    onEdit && (
+                    {
 
-                        <button
+                        onView && (
 
-                            onClick={onEdit}
+                            <button
 
-                            className="rounded-lg p-2 text-amber-500 transition hover:bg-amber-100"
+                                onClick={onView}
 
-                        >
+                                className="rounded-lg p-2 text-blue-600 transition hover:bg-blue-100"
 
-                            <Pencil size={18} />
+                            >
 
-                        </button>
+                                <Eye size={18} />
 
-                    )
+                            </button>
 
-                }
+                        )
 
-                {
+                    }
 
-                    !hideDelete && onDelete && (
+                    {
 
-                        <button
+                        onEdit && (
 
-                            onClick={onDelete}
+                            <button
 
-                            className="rounded-lg p-2 text-red-600 transition hover:bg-red-100"
+                                onClick={onEdit}
 
-                        >
+                                className="rounded-lg p-2 text-amber-500 transition hover:bg-amber-100"
 
-                            <Trash2 size={18} />
+                            >
 
-                        </button>
+                                <Pencil size={18} />
 
-                    )
+                            </button>
 
-                }
+                        )
+
+                    }
+
+                    {
+
+                        !hideDelete && onDelete && (
+
+                            <button
+
+                                onClick={onDelete}
+
+                                className="rounded-lg p-2 text-red-600 transition hover:bg-red-100"
+
+                            >
+
+                                <Trash2 size={18} />
+
+                            </button>
+
+                        )
+
+                    }
+
+                </div>
 
             </div>
 

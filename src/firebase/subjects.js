@@ -7,7 +7,8 @@ import {
     orderBy,
     query,
     serverTimestamp,
-    updateDoc
+    updateDoc,
+    where
 } from "firebase/firestore";
 
 import { db } from "./config";
@@ -109,6 +110,32 @@ export async function updateSubject(id, subject) {
         console.error(error);
 
         throw error;
+
+    }
+
+}
+
+export async function getSubjectsByGrade(gradeId) {
+
+    try {
+
+        const q = query(
+            subjectsRef,
+            where("gradeId", "==", gradeId),
+            orderBy("name", "asc")
+        );
+
+        const snapshot = await getDocs(q);
+
+        return snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        }));
+
+    } catch (error) {
+
+        console.error(error);
+        return [];
 
     }
 

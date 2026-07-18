@@ -26,8 +26,6 @@ export default function StudentForm({
     guardian: "",
     phone: "",
     address: "",
-    hasObservations: false,
-    observations: "",
   };
 
   const [formData, setFormData] = useState(emptyForm);
@@ -215,36 +213,6 @@ export default function StudentForm({
           value={formData.address}
           onChange={handleChange}
         />
-
-      </div>
-
-      <div>
-
-        <Switch
-          label="El estudiante tiene observaciones"
-          name="hasObservations"
-          checked={formData.hasObservations}
-          onChange={handleChange}
-        />
-
-        {
-
-          formData.hasObservations && (
-
-            <div className="mt-4">
-
-              <TextArea
-                label="Observaciones"
-                name="observations"
-                value={formData.observations}
-                onChange={handleChange}
-              />
-
-            </div>
-
-          )
-
-        }
 
       </div>
 

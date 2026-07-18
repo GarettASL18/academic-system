@@ -56,7 +56,7 @@ export async function getGrades() {
 
     gradesRef,
 
-    orderBy("name", "asc")
+    orderBy("createdAt", "desc")
 
 );
 
@@ -74,11 +74,11 @@ export async function getGrades() {
 
     catch (error) {
 
-        console.error(error);
+    console.error("Error obteniendo grados:", error);
 
-        return [];
+    return [];
 
-    }
+}
 
 }
 

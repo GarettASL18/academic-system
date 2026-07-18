@@ -113,19 +113,20 @@ export default function StudentTable({
 
                                         <div className="flex justify-center gap-2">
 
-                                            <button
+                                     <button
 
-                                                onClick={() => onView?.(student)}
+    onClick={() => onView?.(student)}
 
-                                                className="rounded-lg p-2 text-blue-600 transition hover:bg-blue-100"
+    className="rounded-lg p-2 text-blue-600 transition hover:bg-blue-100"
 
-                                                title="Ver"
+    title="Ver"
 
-                                            >
+>
 
-                                                <Eye size={18} />
+    <Eye size={18} />
 
-                                            </button>
+</button>
+
 
                                             <button
 

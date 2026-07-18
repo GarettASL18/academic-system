@@ -1,15 +1,17 @@
-
 import {
     collection,
     addDoc,
     getDocs,
+    getDoc,
     updateDoc,
     deleteDoc,
     doc,
     query,
     orderBy,
     limit,
-    serverTimestamp
+    serverTimestamp,
+    where,
+    documentId
 } from "firebase/firestore";
 
 import { db } from "./config";
@@ -153,6 +155,76 @@ export async function deleteStudent(id) {
     );
 
     await deleteDoc(studentRef);
+
+}
+/* ============================================
+   OBTENER POR ID
+============================================ */
+
+export async function getStudentById(id) {
+
+    try {
+
+        const studentRef = doc(db, "students", id);
+
+        const snapshot = await getDoc(studentRef);
+
+        if (!snapshot.exists()) {
+
+            return null;
+
+        }
+
+        return {
+
+            id: snapshot.id,
+
+            ...snapshot.data()
+
+        };
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        return null;
+
+    }
+
+}
+/* ============================================
+   OBTENER VARIOS ESTUDIANTES POR IDS
+============================================ */
+
+export async function getStudentsByIds(ids) {
+
+    try {
+
+        if (!ids.length) return [];
+
+        const q = query(
+            studentsCollection,
+            where(documentId(), "in", ids)
+        );
+
+        const snapshot = await getDocs(q);
+
+        return snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        }));
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        return [];
+
+    }
 
 }
 

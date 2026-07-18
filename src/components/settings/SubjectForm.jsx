@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import TextInput from "../ui/TextInput";
 import SelectInput from "../ui/SelectInput";
 import Button from "../ui/Button";
-
+import { getTeachers } from "../../firebase/teachers";
+import {getEvaluationSystems} from "../../firebase/evaluationSystems";
 import toast from "react-hot-toast";
 
 import {
@@ -29,43 +30,79 @@ export default function SubjectForm({
 
     const [grades, setGrades] = useState([]);
 
+    const [teachers, setTeachers] = useState([]);
+
+    const [evaluationSystems, setEvaluationSystems] = useState([]);
+
     const [formData, setFormData] = useState({
 
-        name: subject?.name ?? "",
+    name: subject?.name ?? "",
 
-        gradeId: subject?.gradeId ?? "",
+    gradeId: subject?.gradeId ?? "",
 
-        status: subject?.status ?? "Activo"
+    teacherId: subject?.teacherId ?? "",
 
-    });
+    teacherName: subject?.teacherName ?? "",
+
+    evaluationSystemId: subject?.evaluationSystemId ?? "",
+
+    status: subject?.status ?? "Activo"
+
+});
 
     useEffect(() => {
 
-        async function loadGrades() {
+       async function loadData() {
 
-            const data = await getGrades();
+    const gradesData = await getGrades();
 
-            setGrades(data);
+    const teachersData = await getTeachers();
 
-        }
+    const evaluationSystemsData = await getEvaluationSystems();
 
-        loadGrades();
+    setGrades(gradesData);
+
+    setTeachers(teachersData);
+
+    setEvaluationSystems(evaluationSystemsData);
+
+}
+
+loadData();
 
     }, []);
 
     function handleChange(e) {
 
-        const { name, value } = e.target;
+    const { name, value } = e.target;
+
+    if (name === "teacherId") {
+
+        const teacher = teachers.find(t => t.id === value);
 
         setFormData({
 
             ...formData,
 
-            [name]: value
+            teacherId: value,
+
+            teacherName: teacher?.name ?? ""
 
         });
 
+        return;
+
     }
+
+    setFormData({
+
+        ...formData,
+
+        [name]: value
+
+    });
+
+}
 
     async function handleSubmit(e) {
 
@@ -180,8 +217,87 @@ export default function SubjectForm({
                             ))
 
                         }
-
+                    
                     </SelectInput>
+
+                    <SelectInput
+
+                    label="Profesor"
+
+                    name="teacherId"
+
+                    value={formData.teacherId}
+
+                    onChange={handleChange}
+
+                >
+
+                    <option value="">
+
+                        Seleccione un profesor
+
+                    </option>
+
+                    {
+
+                        teachers.map((teacher) => (
+
+                            <option
+
+                                key={teacher.id}
+
+                                value={teacher.id}
+
+                            >
+
+                                {teacher.name}
+
+                            </option>
+
+                        ))
+
+                    }
+
+                </SelectInput>
+                <SelectInput
+
+                    label="Sistema de evaluación"
+
+                    name="evaluationSystemId"
+
+                    value={formData.evaluationSystemId}
+
+                    onChange={handleChange}
+
+                >
+
+                    <option value="">
+
+                        Seleccione un sistema
+
+                    </option>
+
+                    {
+
+                        evaluationSystems.map((system) => (
+
+                            <option
+
+                                key={system.id}
+
+                                value={system.id}
+
+                            >
+
+                                {system.name}
+
+                            </option>
+
+                        ))
+
+                    }
+
+                </SelectInput>
 
                     <SelectInput
 

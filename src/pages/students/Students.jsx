@@ -8,6 +8,7 @@ import StudentTable from "../../components/students/StudentTable";
 import StudentModal from "../../components/students/StudentModal";
 import StudentForm from "../../components/students/StudentForm";
 import ConfirmModal from "../../components/ui/ConfirmModal";
+import StudentViewModal from "../../components/students/StudentViewModal";
 
 import {
     getStudents,
@@ -25,6 +26,8 @@ export default function Students() {
     const [confirmOpen, setConfirmOpen] = useState(false);
 
     const [studentToDelete, setStudentToDelete] = useState(null);
+
+    const [viewOpen, setViewOpen] = useState(false);
 
     async function loadStudents() {
 
@@ -65,6 +68,14 @@ export default function Students() {
         setOpenModal(true);
 
     }
+
+    function handleViewStudent(student) {
+
+    setSelectedStudent(student);
+
+    setViewOpen(true);
+
+}
 
    function handleDelete(student) {
 
@@ -116,7 +127,7 @@ async function confirmDeleteStudent() {
         handleCloseModal();
 
     }
-
+    
     return (
 
         <>
@@ -131,14 +142,11 @@ async function confirmDeleteStudent() {
             />
 
             <StudentTable
-
-                students={students}
-
-                onEdit={handleEdit}
-
-                onDelete={handleDelete}
-
-            />
+    students={students}
+    onEdit={handleEdit}
+    onDelete={handleDelete}
+    onView={handleViewStudent}
+/>
 
             <StudentModal
 
@@ -163,6 +171,17 @@ async function confirmDeleteStudent() {
                 />
 
             </StudentModal>
+
+            <StudentViewModal
+    open={viewOpen}
+    student={selectedStudent}
+    onClose={() => {
+        setViewOpen(false);
+        setSelectedStudent(null);
+    }}
+/>
+
+
             <ConfirmModal
     isOpen={confirmOpen}
     title="Eliminar estudiante"

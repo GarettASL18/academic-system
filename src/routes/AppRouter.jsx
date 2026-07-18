@@ -1,26 +1,21 @@
-import { Routes, Route } from "react-router-dom";
-
-import Login from "../pages/auth/Login";
-
+    import { Routes, Route } from "react-router-dom";
+    import Login from "../pages/auth/Login";
 import DashboardLayout from "../layouts/DashboardLayout";
-
-import DashboardHome from "../pages/dashboard/DashboardHome";
-
+    import DashboardHome from "../pages/dashboard/DashboardHome";
 import Students from "../pages/students/Students";
-
-import GradesList from "../pages/grades/GradesList";
-
+    import GradesList from "../pages/grades/GradesList";
 import Reports from "../pages/reports/Reports";
-
-import Settings from "../pages/settings/Settings";
-
+    import Settings from "../pages/settings/Settings";
 import SchoolYear from "../pages/settings/SchoolYear";
 import Grades from "../pages/settings/Grades";
 import Sections from "../pages/settings/Sections";
 import Subjects from "../pages/settings/Subjects";
 import Teachers from "../pages/settings/Teachers";
 import Users from "../pages/settings/Users";
-import EvaluationSystem from "../pages/settings/EvaluationSystem";
+import EvaluationSystems from "../pages/settings/EvaluationSystems";
+import Enrollments from "../pages/enrollments/Enrollments";
+import EvaluationSystemConfig from "../pages/settings/EvaluationSystemConfig";
+import GradeSubjects from "../pages/settings/GradeSubjects";
 
 export default function AppRouter() {
 
@@ -36,7 +31,11 @@ export default function AppRouter() {
             <Route
                 path="/dashboard"
                 element={<DashboardLayout />}
-            >
+                 >
+                <Route
+                path="settings/evaluation-systems/:id"
+                element={<EvaluationSystemConfig />}
+                />
 
                 <Route
                     index
@@ -44,14 +43,24 @@ export default function AppRouter() {
                 />
 
                 <Route
+    path="settings/grade-subjects/:id/evaluation"
+    element={<EvaluationSystemConfig />}
+/>
+
+                <Route
                     path="students"
                     element={<Students />}
                 />
 
                 <Route
-                    path="grades"
-                    element={<GradesList />}
+                    path="enrollments"
+                    element={<Enrollments />}
                 />
+
+                <Route
+    path="grades"
+    element={<GradesList />}
+/>
 
                 <Route
                     path="reports"
@@ -94,12 +103,17 @@ export default function AppRouter() {
                 />
 
                 <Route
-                    path="settings/evaluation-system"
-                    element={<EvaluationSystem />}
+                    path="settings/evaluation-systems"
+                    element={<EvaluationSystems/>}
+                />
+                <Route
+                    path="settings/grades/:gradeId/subjects"
+                    element={<GradeSubjects />}
                 />
 
             </Route>
 
+                 
         </Routes>
 
     );
