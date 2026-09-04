@@ -2,7 +2,9 @@ import {
     collection,
     getDocs,
     query,
-    where
+    where,
+    doc,
+    getDoc
 } from "firebase/firestore";
 
 import { db } from "./config";
@@ -50,31 +52,25 @@ export async function getStudentReport(
         // BUSCAR ESTUDIANTE
         // ===============================
 
-        const studentQuery = query(
+       const studentDoc = await getDoc(
+    doc(db, "students", studentId)
+);
 
-            studentsRef,
+if (!studentDoc.exists()) {
 
-            where("id", "==", studentId)
+    throw new Error(
+        "No se encontró el estudiante."
+    );
 
-        );
+}
 
-        const studentSnapshot = await getDocs(studentQuery);
+const student = {
 
-        if (studentSnapshot.empty) {
+    id: studentDoc.id,
 
-            throw new Error(
-                "No se encontró el estudiante."
-            );
+    ...studentDoc.data()
 
-        }
-
-        const student = {
-
-            id: studentSnapshot.docs[0].id,
-
-            ...studentSnapshot.docs[0].data()
-
-        };
+};
 
         // ===============================
         // MATERIAS DEL GRADO
